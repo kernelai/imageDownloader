@@ -9,6 +9,8 @@ export interface ImageElement {
   sources: ImageSource[];
   baseName: string;
   element: 'picture' | 'img';
+  customName?: string;
+  elementIndex?: number;
 }
 
 export interface ExtractedImages {

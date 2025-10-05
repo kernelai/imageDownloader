@@ -11,6 +11,8 @@ A Chrome extension that extracts and downloads images from HTML elements, with s
 - ✅ Select maximum size images
 - ✅ Batch download with smart naming
 - ✅ Works on login-protected pages (uses browser session)
+- ✅ **Custom naming** - Rename images before download
+- ✅ **Image location** - Find and highlight images on the page
 
 ## Installation
 
@@ -42,12 +44,30 @@ npm run build
 1. Navigate to any webpage with images
 2. Click the extension icon in the toolbar
 3. The extension will scan the page and display all images
-4. Use filters to select images:
+4. **Optional**: Enter custom names for images you want to rename
+5. **Optional**: Click "📍 Locate" to find and highlight images on the page
+6. Use filters to select images:
    - **Select All**: Select all images
    - **WebP Only**: Only WebP format
    - **PNG Only**: Only PNG format
    - **Max Size**: Largest version of each image
-5. Click "Download Selected" to download
+7. Click "Download Selected" to download
+
+### New Features
+
+#### Custom Naming
+- Each image group has a "Custom name" input field
+- Enter a custom name (without extension) to rename the image
+- Original filename is used if no custom name is provided
+- Example: Enter `hero-banner` → downloads as `hero-banner-1400w.webp`
+
+#### Image Location
+- Click the "📍 Locate" button next to any image group
+- The page scrolls to the image and highlights it with a red border
+- Highlight automatically disappears after 5 seconds
+- Helps you verify which image you're downloading
+
+See [CUSTOM_NAMING_GUIDE.md](./CUSTOM_NAMING_GUIDE.md) for detailed usage instructions.
 
 ## Example: Medium Articles
 

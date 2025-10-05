@@ -104,6 +104,30 @@ function createImageElement(image: ImageElement): HTMLElement {
   header.appendChild(label);
   div.appendChild(header);
 
+  // Create controls (custom name input + locate button)
+  const controls = document.createElement('div');
+  controls.className = 'image-controls';
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'custom-name-input';
+  nameInput.placeholder = 'Custom name (optional)';
+  nameInput.id = `name_${image.id}`;
+  nameInput.addEventListener('input', (e) => {
+    image.customName = (e.target as HTMLInputElement).value || undefined;
+  });
+
+  const locateBtn = document.createElement('button');
+  locateBtn.className = 'locate-btn';
+  locateBtn.textContent = '📍 Locate';
+  locateBtn.addEventListener('click', () => {
+    locateImage(image.elementIndex!);
+  });
+
+  controls.appendChild(nameInput);
+  controls.appendChild(locateBtn);
+  div.appendChild(controls);
+
   // Create source list
   const sourceList = document.createElement('div');
   sourceList.className = 'source-list';
@@ -309,7 +333,10 @@ async function downloadSelected() {
       if (image) {
         const sourceIndex = parseInt(cb.id.split('_').pop()!);
         const source = image.sources[sourceIndex];
-        const filename = generateFilename(image.baseName, source.width, source.format);
+
+        // Use custom name if provided, otherwise use base name
+        const baseName = image.customName || image.baseName;
+        const filename = generateFilename(baseName, source.width, source.format);
         downloads.push({ url, filename });
       }
     }
@@ -331,6 +358,23 @@ async function downloadSelected() {
 function showError() {
   loadingEl.classList.add('hidden');
   errorEl.classList.remove('hidden');
+}
+
+/**
+ * Locate image in the page
+ */
+async function locateImage(elementIndex: number) {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab.id) return;
+
+    chrome.tabs.sendMessage(tab.id, {
+      action: 'scrollToImage',
+      elementIndex
+    });
+  } catch (error) {
+    console.error('Error locating image:', error);
+  }
 }
 
 // Event listeners
