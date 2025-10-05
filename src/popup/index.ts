@@ -116,12 +116,29 @@ function createImageElement(image: ImageElement): HTMLElement {
   nameInput.addEventListener('input', (e) => {
     image.customName = (e.target as HTMLInputElement).value || undefined;
   });
+  // Prevent Enter key from interfering with other operations
+  nameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      e.stopPropagation();
+      (e.target as HTMLInputElement).blur(); // Remove focus to ensure subsequent clicks work
+    }
+  });
 
   const locateBtn = document.createElement('button');
   locateBtn.className = 'locate-btn';
   locateBtn.textContent = '📍 Locate';
-  locateBtn.addEventListener('click', () => {
-    locateImage(image.elementIndex!);
+  locateBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    // Defensive check for elementIndex
+    if (image.elementIndex === undefined || image.elementIndex === null) {
+      console.warn('Cannot locate image: elementIndex is missing', image);
+      return;
+    }
+
+    locateImage(image.elementIndex);
   });
 
   controls.appendChild(nameInput);
@@ -365,8 +382,17 @@ function showError() {
  */
 async function locateImage(elementIndex: number) {
   try {
+    // Validate elementIndex
+    if (typeof elementIndex !== 'number' || elementIndex < 0) {
+      console.warn('Invalid elementIndex:', elementIndex);
+      return;
+    }
+
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab.id) return;
+    if (!tab.id) {
+      console.warn('No active tab found');
+      return;
+    }
 
     chrome.tabs.sendMessage(tab.id, {
       action: 'scrollToImage',
