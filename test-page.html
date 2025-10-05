@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Downloader Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    h1 { color: #667eea; }
+    section {
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Image Downloader Test Page</h1>
+  <p>Use this page to test the Image Downloader extension.</p>
+
+  <section>
+    <h2>Test 1: Picture Element with Multiple Sources</h2>
+    <picture>
+      <source
+        srcset="https://via.placeholder.com/640/667eea/ffffff?text=WebP+640w 640w,
+                https://via.placeholder.com/1400/667eea/ffffff?text=WebP+1400w 1400w"
+        type="image/webp">
+      <source
+        srcset="https://via.placeholder.com/640/764ba2/ffffff?text=PNG+640w 640w,
+                https://via.placeholder.com/1400/764ba2/ffffff?text=PNG+1400w 1400w">
+      <img src="https://via.placeholder.com/800/999999/ffffff?text=Fallback+Image"
+           alt="Test Picture">
+    </picture>
+  </section>
+
+  <section>
+    <h2>Test 2: Img with Srcset</h2>
+    <img
+      srcset="https://via.placeholder.com/320/ff6b6b/ffffff?text=320w 320w,
+              https://via.placeholder.com/640/4ecdc4/ffffff?text=640w 640w,
+              https://via.placeholder.com/1280/95e1d3/ffffff?text=1280w 1280w"
+      src="https://via.placeholder.com/640/4ecdc4/ffffff?text=Default"
+      alt="Test Srcset">
+  </section>
+
+  <section>
+    <h2>Test 3: Simple Img Tag</h2>
+    <img src="https://via.placeholder.com/600/f38181/ffffff?text=Simple+Image"
+         alt="Simple Image">
+  </section>
+
+  <section>
+    <h2>Test 4: Multiple Small Images</h2>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <img src="https://via.placeholder.com/150/667eea/ffffff?text=1" alt="Image 1">
+      <img src="https://via.placeholder.com/150/764ba2/ffffff?text=2" alt="Image 2">
+      <img src="https://via.placeholder.com/150/f38181/ffffff?text=3" alt="Image 3">
+      <img src="https://via.placeholder.com/150/4ecdc4/ffffff?text=4" alt="Image 4">
+    </div>
+  </section>
+
+  <section>
+    <h2>Instructions</h2>
+    <ol>
+      <li>Open this file in Chrome</li>
+      <li>Click the Image Downloader extension icon 📷</li>
+      <li>You should see all images listed</li>
+      <li>Try different filters (Select All, WebP, PNG, Max Size)</li>
+      <li>Download selected images</li>
+      <li>Check your Downloads/images/ folder</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Expected Results</h2>
+    <ul>
+      <li><strong>Test 1</strong>: Should extract 4 images (2 WebP + 2 PNG from sources)</li>
+      <li><strong>Test 2</strong>: Should extract 3 images (320w, 640w, 1280w)</li>
+      <li><strong>Test 3</strong>: Should extract 1 image</li>
+      <li><strong>Test 4</strong>: Should extract 4 images</li>
+      <li><strong>Total</strong>: 12 images detected</li>
+    </ul>
+  </section>
+</body>
+</html>

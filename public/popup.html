@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📷 Image Downloader</h1>
+    </header>
+
+    <div id="loading" class="loading">
+      <p>Scanning page for images...</p>
+    </div>
+
+    <div id="content" class="content hidden">
+      <div class="stats">
+        <p>Found <span id="imageCount">0</span> image elements</p>
+      </div>
+
+      <div class="filters">
+        <button id="selectAll" class="filter-btn">Select All</button>
+        <button id="selectWebp" class="filter-btn">WebP Only</button>
+        <button id="selectPng" class="filter-btn">PNG Only</button>
+        <button id="selectMaxSize" class="filter-btn">Max Size</button>
+      </div>
+
+      <div id="imageList" class="image-list">
+        <!-- Images will be dynamically added here -->
+      </div>
+
+      <div class="actions">
+        <button id="downloadBtn" class="download-btn" disabled>
+          Download Selected (<span id="selectedCount">0</span> files)
+        </button>
+      </div>
+    </div>
+
+    <div id="error" class="error hidden">
+      <p>No images found on this page.</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
